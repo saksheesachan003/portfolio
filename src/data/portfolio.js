@@ -18,6 +18,9 @@ export const profile = {
   github: "https://github.com/saksheesachan003",
   linkedin: "https://www.linkedin.com/in/sakshee2518",
   resume: "Sakshee_Sachan_Software_Engineer.pdf", // file in public/
+  // Contact form: paste a Formspree URL (https://formspree.io/f/xxxx) to receive messages directly.
+  // Left empty, the form opens the visitor's mail app with the message pre-filled.
+  formEndpoint: "",
   availability: "Immediate joiner · Open to relocation & on-site",
   // Cycles in the hero after the role
   focus: ["LLM-powered products", "real-time interfaces", "3D on the web", "APIs that hold up"],

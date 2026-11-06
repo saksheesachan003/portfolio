@@ -32,7 +32,7 @@ export default function Cursor() {
         seen = true;
       }
       el.classList.add("is-visible");
-      el.classList.toggle("is-hover", !!e.target.closest?.("a, button, input, .project"));
+      el.classList.toggle("is-hover", !!e.target.closest?.("a, button, input, textarea, label, .project"));
       if (!raf) raf = requestAnimationFrame(loop);
     };
     const onLeave = () => el.classList.remove("is-visible");

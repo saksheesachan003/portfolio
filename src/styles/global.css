@@ -434,3 +434,120 @@ html.lenis { scroll-behavior: auto; height: auto; }
 .avatar-bubble.is-on { opacity: 1; }
 .avatar-bubble.is-corner { max-width: 200px; font-size: 0.8rem; border-radius: 14px 14px 4px 14px; }
 .avatar-bubble:not(.is-corner) { border-radius: 14px 4px 14px 14px; }
+
+/* ── Contact form (motion lives in ContactForm.jsx, GSAP) ─── */
+.contact__grid { display: grid; gap: 56px; align-items: center; }
+@media (min-width: 960px) {
+  .contact__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 72px; }
+  .contact__grid .contact__title { font-size: clamp(2.6rem, 5vw, 4.4rem); }
+}
+
+.cf {
+  position: relative; perspective: 900px;
+  padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+  background: linear-gradient(160deg, rgba(21, 23, 29, 0.92), rgba(14, 15, 19, 0.82));
+  box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+}
+.cf__body { display: grid; gap: 26px; }
+.cf__kicker { margin: 0; color: var(--accent); }
+
+.cf-field { position: relative; }
+.cf-field input, .cf-field textarea {
+  display: block; width: 100%; padding: 22px 0 10px; border: 0; background: transparent;
+  color: var(--text); font: 1.05rem var(--sans); resize: none; outline: none;
+}
+.cf-field textarea { min-height: 120px; line-height: 1.55; }
+.cf-field label {
+  position: absolute; left: 0; top: 22px; color: var(--muted); pointer-events: none;
+  transform-origin: 0 0; transition: transform 0.35s var(--ease), color 0.35s;
+}
+.cf-field input:focus + label, .cf-field input:not(:placeholder-shown) + label,
+.cf-field textarea:focus + label, .cf-field textarea:not(:placeholder-shown) + label {
+  transform: translateY(-20px) scale(0.78); color: var(--accent);
+}
+.cf-field [aria-invalid="true"] + label { color: #f08a7e; }
+.cf-line { position: relative; display: block; height: 1px; background: var(--line); }
+.cf-line__fill { position: absolute; inset: -0.5px 0; background: var(--accent); transform: scaleX(0); box-shadow: 0 0 12px rgba(242, 184, 128, 0.6); }
+.cf-field [aria-invalid="true"] ~ .cf-line { background: rgba(240, 138, 126, 0.6); }
+.cf-error { margin: 6px 0 0; min-height: 1.2em; font-size: 0.82rem; color: #f08a7e; }
+.cf-error:empty { visibility: hidden; }
+.cf-field__foot { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.cf-count { flex-shrink: 0; margin-top: 6px; transition: color 0.3s; }
+.cf-count.is-low { color: var(--accent); }
+
+.cf-topics { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cf-topics legend { padding: 0; margin-bottom: 12px; }
+.cf-topics__row { position: relative; display: flex; flex-wrap: wrap; gap: 8px; }
+.cf-topics__pill { position: absolute; left: 0; top: 0; border-radius: 999px; background: var(--accent); pointer-events: none; }
+.cf-topics label {
+  position: relative; z-index: 1; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.88rem; color: var(--muted); cursor: pointer; transition: color 0.3s, border-color 0.3s;
+}
+.cf-topics label:hover { color: var(--text); border-color: var(--muted); }
+.cf-topics label.is-on { color: var(--bg); border-color: transparent; font-weight: 600; }
+.cf-topics input { position: absolute; opacity: 0; pointer-events: none; }
+.cf-topics label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.cf__foot { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.cf__status { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.cf__status a { color: var(--accent); }
+.cf-magnet { display: inline-block; will-change: transform; }
+/* GSAP owns this button's transform, so no CSS transform transition or hover lift */
+.cf-submit { min-height: 48px; justify-content: center; transition: background 0.2s, color 0.2s; }
+.cf-submit:hover { transform: none; }
+.cf-submit:disabled { cursor: progress; }
+.cf-submit__label { display: inline-flex; gap: 8px; }
+.cf-plane {
+  position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round;
+  opacity: 0; visibility: hidden;
+}
+.cf-submit:disabled { overflow: visible; }
+.cf-submit:disabled::after { display: none; }
+
+.cf-success {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
+  padding: 32px; text-align: center; opacity: 0; visibility: hidden;
+}
+.cf-success h3 { font: 500 clamp(1.8rem, 3.5vw, 2.4rem) / 1.15 var(--serif); }
+.cf-success p { max-width: 34ch; margin: 0 0 8px; }
+.cf-check { width: 76px; height: 76px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 14px rgba(242, 184, 128, 0.45)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-field label { transition: none; }
+}
+
+/* Contact: the email reads as a link so the form's Send stays the one bright action */
+.contact__actions { align-items: center; }
+.contact__email {
+  flex-basis: 100%; width: max-content; max-width: 100%; overflow-wrap: anywhere;
+  font: 500 clamp(1.15rem, 2.2vw, 1.45rem) var(--serif); color: var(--text);
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0% 1px no-repeat;
+  padding-bottom: 2px; transition: background-size 0.5s var(--ease), color 0.3s;
+}
+.contact__email:hover { color: var(--accent); background-size: 100% 1px; }
+
+/* Form card: a light slowly orbits the border and brightens while typing */
+@property --cf-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.cf::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--cf-angle), transparent 0 50%, rgba(242, 184, 128, 0.95) 68%, rgba(143, 163, 199, 0.85) 84%, transparent 100%);
+  animation: cf-orbit 9s linear infinite;
+}
+.cf::before {
+  padding: 1px; opacity: 0.7; transition: opacity 0.6s;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.cf:focus-within::before { opacity: 1; }
+.cf { transition: box-shadow 0.6s; }
+.cf:focus-within { box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8), 0 0 70px -12px rgba(242, 184, 128, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04); }
+@keyframes cf-orbit { to { --cf-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .cf::before { animation: none; } }
+
+/* Keep the form clear of the docked avatar (bottom-right, ~14% of the viewport wide; only shown ≥1100px).
+   The padding lands the card's right edge at about 84% of the viewport, and fades to the normal 24px on very wide screens. */
+@media (min-width: 1100px) {
+  .contact__grid { padding-right: max(24px, calc(var(--max) / 2 + 16px - 34vw)); }
+}
