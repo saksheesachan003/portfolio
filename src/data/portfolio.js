@@ -35,17 +35,17 @@ export const stats = [
 
 export const about = [
   "I'm a software engineer who usually owns the whole product. For my first two years at Spinify.AI I was the sole developer — I designed the APIs, wrote the queries, set up the Docker environments and picked up the pager when something broke. After my promotion I led our LLM-powered features and mentored new developers.",
-  "Right now I'm the sole designer and frontend developer at Macrostays, a furnished-rental platform built with React 19, TypeScript and server-side rendering for SEO.",
+  "Right now I'm the full stack developer and UI/UX designer at Macrostays, a furnished-rental platform built with React 19, TypeScript and server-side rendering for SEO.",
   "My focus is LLM products: conversational assistants with multi-turn memory, intent classification and tool calling. I also care about the unglamorous parts — loading states, error handling, and shaving seconds off page loads.",
 ];
 
 export const experience = [
   {
-    role: "Frontend Developer & UI/UX Designer · Freelance",
+    role: "Full Stack Developer & UI/UX Designer · Freelance",
     company: "Macrostays",
     link: "https://www.linkedin.com/company/macrostays/",
     location: "Remote",
-    period: "Oct 2026 — Present",
+    period: "Nov 2026 — Present",
     points: [
       "Sole designer and frontend developer for a furnished apartment rental platform for long stays and corporate housing.",
       "Designed wireframes and high-fidelity UI focused on a smooth search and booking experience.",
