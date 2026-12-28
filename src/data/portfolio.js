@@ -27,7 +27,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "~3", label: "Years in production" },
+  { value: "3", label: "Years of experience" },
   { value: "10+", label: "Features shipped solo" },
   { value: "~30%", label: "Lower AI response latency" },
   { value: "40%", label: "Faster initial load" },
@@ -226,7 +226,7 @@ export const avatar = {
   sections: {
     top: { pose: "wave", line: "Hi, I'm Sakshee 👋 Scroll and I'll show you around." },
     about: { pose: "think", line: "Short version: I usually own the whole product." },
-    experience: { pose: "point", line: "~3 years shipping to real users. Here's where." },
+    experience: { pose: "point", line: "3 years of experience shipping to real users. Here's where." },
     projects: { pose: "present", line: "These are the ones I'm proudest of ✦" },
     skills: { pose: "point", line: "My everyday toolkit." },
     education: { pose: "think", line: "Where it all started." },

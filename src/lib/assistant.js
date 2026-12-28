@@ -65,7 +65,7 @@ const intents = [
     keywords: ["experience", "work", "job", "company", "spinify", "celebal", "macrostays", "freelance", "freelancing", "years", "career", "intern", "role", "current"],
     answer: () => ({
       text:
-        "About 3 years across product engineering and data:\n\n" +
+        "3 years of experience across product engineering and data:\n\n" +
         experience.map((j) => `• ${j.role} @ ${j.company} — ${j.period}`).join("\n") +
         `\n\nRight now: ${experience[0].points[0]}`,
       actions: [external("Full timeline", "#experience")],

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-// Animates the number inside a stat like "~3", "10+" or "40%".
+// Animates the number inside a stat like "3", "10+" or "40%".
 export default function CountUp({ value }) {
   const match = value.match(/^(\D*)(\d+)(.*)$/);
   const target = match ? Number(match[2]) : 0;
